@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkyGuard - Real-time Air Quality & Climate intelligence for travelers. Know your destination's air and what gear to pack.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SkyGuard">
+  <link rel="apple-touch-icon" href="https://picsum.photos/seed/skyguard-leaf-v2/192/192">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SkyGuard - AQI & Climate Travel Guide">
+  <meta property="og:description" content="AI-powered travel strategy based on real-time environmental data.">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="SkyGuard - AQI & Climate Travel Guide">
+  <meta property="twitter:description" content="AI-powered travel strategy based on real-time environmental data.">
+
+  <title>SkyGuard - AQI & Climate Travel Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          transitionDuration: {
+            'sky': '1200ms',
+            'orb': '800ms',
+          },
+          transitionTimingFunction: {
+            'natural': 'cubic-bezier(0.4, 0, 0.2, 1)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Global Smooth Transitions */
+    *, *::before, *::after {
+      transition-property: background-color, border-color, color, fill, stroke, transform, opacity, box-shadow;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 800ms;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fffcf0 0%, #f1f5f9 100%); /* Warm Morning Glow */
+    }
+
+    .dark body {
+      background: linear-gradient(135deg, #0f172a 0%, #020617 100%); /* Deep Midnight */
+    }
+
+    /* Aesthetic Theme Toggle */
+    .sky-toggle {
+      width: 72px;
+      height: 36px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 99px;
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .dark .sky-toggle {
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .sky-toggle-orb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      background: #f59e0b; /* Amber-500 */
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.6), 0 0 10px rgba(245, 158, 11, 0.4);
+      transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), background-color 0.8s ease;
+      z-index: 10;
+    }
+
+    .dark .sky-toggle-orb {
+      transform: translateX(36px);
+      background: #e2e8f0; /* Slate-200 */
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Minimalist Decorative Elements */
+    .sky-elements {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Stars (Night) */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .dark .star {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+
+    .star:nth-child(1) { width: 2px; height: 2px; top: 10px; left: 15px; }
+    .star:nth-child(2) { width: 1.5px; height: 1.5px; top: 20px; left: 10px; transition-delay: 0.1s; }
+    .star:nth-child(3) { width: 2px; height: 2px; top: 8px; left: 45px; transition-delay: 0.2s; }
+    .star:nth-child(4) { width: 1px; height: 1px; top: 25px; left: 55px; transition-delay: 0.3s; }
+
+    /* Custom Loading Animations */
+    @keyframes drift {
+      from { transform: translateX(-20px); opacity: 0; }
+      20% { opacity: 0.4; }
+      80% { opacity: 0.4; }
+      to { transform: translateX(20px); opacity: 0; }
+    }
+
+    @keyframes soar {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-3px) rotate(-2deg); }
+      75% { transform: translateY(3px) rotate(2deg); }
+    }
+
+    @keyframes pulse-scan {
+      0% { transform: scale(0.95); opacity: 0.1; }
+      50% { transform: scale(1.05); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.1; }
+    }
+
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-drift {
+      animation: drift 4s ease-in-out infinite;
+    }
+
+    .animate-soar {
+      animation: soar 3s ease-in-out infinite;
+    }
+
+    .animate-pulse-scan {
+      animation: pulse-scan 2s ease-in-out infinite;
+    }
+
+    .animate-rotate-slow {
+      animation: rotate-slow 12s linear infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    .dark ::webkit-scrollbar-thumb {
+      background: #1e293b;
+    }
+
+    /* PWA App-like feel */
+    body {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    /* Hide scrollbar for cleaner look on mobile */
+    @media (max-width: 640px) {
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "SkyGuard: Traveler's AQI & Climate Guide",
+  "description": "A smart travel companion that provides real-time Air Quality Index (AQI) and climate insights for cities worldwide, offering AI-powered equipment recommendations to help travelers prepare for their destination's environment.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
